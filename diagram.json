@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": -348.6, "left": -515.6, "attrs": {} },
+    { "type": "wokwi-arduino-nano", "id": "nano", "top": -91.2, "left": -422.9, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -646.4,
+      "left": -215.2,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -566.1, "left": 215.4, "attrs": {} },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": -496, "left": -508, "attrs": {} },
+    { "type": "board-ds18b20", "id": "temp1", "top": -452.33, "left": -197.52, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -36,
+      "left": -142.2,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "nano:5V", "bb1:21b.j", "red", [ "v0" ] ],
+    [ "nano:GND.1", "bb1:23b.j", "black", [ "v0" ] ],
+    [ "lcd1:VCC", "bb1:21b.i", "red", [ "h0" ] ],
+    [ "ldr1:VCC", "bb1:21b.h", "red", [ "h0" ] ],
+    [ "dht1:VCC", "bb1:21b.g", "red", [ "v0" ] ],
+    [ "temp1:VCC", "bb1:21b.f", "red", [ "v0" ] ],
+    [ "ldr1:GND", "bb1:23b.f", "black", [ "h0" ] ],
+    [ "lcd1:GND", "bb1:23b.g", "black", [ "h0" ] ],
+    [ "temp1:GND", "bb1:23b.h", "black", [ "v0" ] ],
+    [ "dht1:GND", "bb1:23b.i", "black", [ "v0" ] ],
+    [ "ldr1:AO", "nano:A1", "green", [ "h0" ] ],
+    [ "temp1:DQ", "nano:2", "green", [ "v0" ] ],
+    [ "dht1:SDA", "nano:3", "green", [ "v0" ] ],
+    [ "lcd1:SDA", "nano:A4", "green", [ "h-124.8", "v566.6" ] ],
+    [ "nano:A5", "lcd1:SCL", "green", [ "v0" ] ],
+    [ "bz1:2", "nano:8", "green", [ "v0" ] ],
+    [ "bz1:1", "bb1:bn.23", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
